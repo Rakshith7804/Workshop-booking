@@ -20,7 +20,7 @@ const bookWorkshop = asyncHandler(async (req, res) => {
           $expr: { $lt: ['$bookedSeats', '$totalSeats'] },
         },
         { $inc: { bookedSeats: 1 } },
-        { new: true, session }
+        { returnDocument: 'after', session }
       );
 
       // Step 2: if nothing matched, work out why, to return the right error.
@@ -72,7 +72,7 @@ const cancelBooking = asyncHandler(async (req, res) => {
     const booking = await Booking.findOneAndUpdate(
       { _id: bookingId, user: userId, status: 'booked' },
       { $set: { status: 'cancelled' } },
-      { new: true, session }
+      { returnDocument: 'after', session }
     );
 
     // Step 2: if nothing matched, explain why.
@@ -91,7 +91,7 @@ const cancelBooking = asyncHandler(async (req, res) => {
     const workshop = await Workshop.findOneAndUpdate(
       { _id: booking.workshop, bookedSeats: { $gt: 0 } },
       { $inc: { bookedSeats: -1 } },
-      { new: true, session }
+      { returnDocument: 'after', session }
     );
 
     if (!workshop) {

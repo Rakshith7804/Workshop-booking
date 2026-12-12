@@ -1,25 +1,10 @@
 require('dotenv').config();
 
-const express = require('express');
+const app = require('./app');
 const connectDB = require('./config/db');
 const User = require('./models/User');
 const Workshop = require('./models/Workshop');
 const Booking = require('./models/Booking');
-const authRoutes = require('./routes/authRoutes');
-const workshopRoutes = require('./routes/workshopRoutes');
-const bookingRoutes = require('./routes/bookingRoutes');
-const { notFound, errorHandler } = require('./middleware/errorHandler');
-
-const app = express();
-app.use(express.json());
-
-app.use('/api/auth', authRoutes);
-app.use('/api/workshops', workshopRoutes);
-app.use('/api/bookings', bookingRoutes);
-
-// Must come after all routes.
-app.use(notFound);
-app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 
@@ -43,5 +28,3 @@ const startServer = async () => {
 };
 
 startServer();
-
-module.exports = app;
